@@ -112,8 +112,6 @@ public class queue {
         q.add(3);
         q.add(4);
         q.add(5);
-        q.add(6);
-        q.add(7);
 
         q.display();
         System.out.println("Removed: " + q.remove());
