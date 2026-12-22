@@ -30,6 +30,8 @@ public class hashmap {
         // adding a new entry only if the new  key doesnt exist already 
         mp.putIfAbsent("yashika", 30);  // will enter 
         mp.putIfAbsent("Arpan", 21); // will not enter coz already exist
+        mp.putIfAbsent("Arohi", 22); // will not enter coz already exist
+
 
         // get all the keys in the hashmap
         System.out.println(mp.values());
