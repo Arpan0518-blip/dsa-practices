@@ -9,6 +9,7 @@ public class hashmap {
         // how to add the element
         mp.put("Akash", 21);
         mp.put("Arpan", 22);
+        mp.put("Arohi", 22);
         mp.put("Adarsh", 23);
         mp.put("Ankit", 24);
         mp.put("Aman", 25);
