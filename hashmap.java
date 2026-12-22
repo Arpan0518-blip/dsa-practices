@@ -10,7 +10,6 @@ public class hashmap {
         mp.put("Akash", 21);
         mp.put("Arpan", 22);
         mp.put("Arohi", 22);
-        mp.put("Adarsh", 23);
         mp.put("Ankit", 24);
         mp.put("Aman", 25);
 
@@ -18,7 +17,7 @@ public class hashmap {
         System.out.println(mp.get("Arpan"));
 
         // changing or updating the value key in the hashmap
-        mp.put("Akash", 22);
+        mp.put("Akash", 23);
         mp.put("Arpan", 21);
 
         // removing a pair from the hahmap
