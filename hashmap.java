@@ -43,6 +43,10 @@ public class hashmap {
             System.out.printf("age of %s is %d\n", key, mp.get(key));
 
         }
+        System.out.println();
+        for(var e : mp.entrySet()){
+            System.out.printf("age of %s is %d\n", e.getKey(), e.getValue());
+        }
         
         
 
