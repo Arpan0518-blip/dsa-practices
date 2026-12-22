@@ -1,0 +1,55 @@
+import java.util.*;
+
+public class hashmap {
+
+    public static void hashmap1(){
+
+        Map <String,Integer> mp = new HashMap<>();
+
+        // how to add the element
+        mp.put("Akash", 21);
+        mp.put("Arpan", 22);
+        mp.put("Adarsh", 23);
+        mp.put("Ankit", 24);
+        mp.put("Aman", 25);
+
+        // getting the value of key from the hashmap
+        System.out.println(mp.get("Arpan"));
+
+        // changing or updating the value key in the hashmap
+        mp.put("Akash", 22);
+        mp.put("Arpan", 21);
+
+        // removing a pair from the hahmap
+        mp.remove("Akash");
+        System.out.println(mp);
+
+        // checking if the key is in the hashmap 
+        System.out.println(mp.containsKey("Arpan"));
+
+        // adding a new entry only if the new  key doesnt exist already 
+        mp.putIfAbsent("yashika", 30);  // will enter 
+        mp.putIfAbsent("Arpan", 21); // will not enter coz already exist
+
+        // get all the keys in the hashmap
+        System.out.println(mp.values());
+
+        // get all the enteries in the hashmap
+        System.out.println(mp.entrySet());
+        System.out.println();
+
+        // traversing all enterues 
+        for(String key : mp.keySet()){
+            System.out.printf("age of %s is %d\n", key, mp.get(key));
+
+        }
+        
+        
+
+    }
+    public static void main(String[] args) {
+        hashmap1();
+
+        
+    }
+}
