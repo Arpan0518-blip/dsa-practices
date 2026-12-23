@@ -1,61 +1,90 @@
-import java.util.*;
+// import java.util.*;
+
+// public class hashmap {
+
+//     public static void hashmap1(){
+
+//         Map <String,Integer> mp = new HashMap<>();
+
+//         // how to add the element
+//         mp.put("Akash", 21);
+//         mp.put("Arpan", 22);
+//         mp.put("Arohi", 22);
+//         mp.put("Ankit", 24);
+//         mp.put("Aman", 25);
+
+//         // getting the value of key from the hashmap
+//         System.out.println(mp.get("Arpan"));
+
+//         // changing or updating the value key in the hashmap
+//         mp.put("Akash", 23);
+//         mp.put("Arpan", 21);
+
+//         // removing a pair from the hahmap
+//         mp.remove("Akash");
+//         System.out.println(mp);
+
+//         // checking if the key is in the hashmap 
+//         System.out.println(mp.containsKey("Arpan"));
+
+//         // adding a new entry only if the new  key doesnt exist already 
+//         mp.putIfAbsent("yashika", 30);  // will enter 
+//         mp.putIfAbsent("Arpan", 21); // will not enter coz already exist
+//         mp.putIfAbsent("Arohi", 22); // will not enter coz already exist
+
+
+//         // get all the keys in the hashmap
+//         System.out.println(mp.values());
+
+//         // get all the enteries in the hashmap
+//         System.out.println(mp.entrySet());
+//         System.out.println();
+
+//         // traversing all enterues 
+//         for(String key : mp.keySet()){
+//             System.out.printf("age of %s is %d\n", key, mp.get(key));
+
+//         }
+//         System.out.println();
+//         for(var e : mp.entrySet()){
+//             System.out.printf("age of %s is %d\n", e.getKey(), e.getValue());
+//         }
+        
+        
+
+//     }
+//     public static void main(String[] args) {
+//         hashmap1();
+
+        
+//     }
+// }
+
+
+
+
+
+
+// question - find the most frequent element in the given array 
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class hashmap {
-
-    public static void hashmap1(){
-
-        Map <String,Integer> mp = new HashMap<>();
-
-        // how to add the element
-        mp.put("Akash", 21);
-        mp.put("Arpan", 22);
-        mp.put("Arohi", 22);
-        mp.put("Ankit", 24);
-        mp.put("Aman", 25);
-
-        // getting the value of key from the hashmap
-        System.out.println(mp.get("Arpan"));
-
-        // changing or updating the value key in the hashmap
-        mp.put("Akash", 23);
-        mp.put("Arpan", 21);
-
-        // removing a pair from the hahmap
-        mp.remove("Akash");
-        System.out.println(mp);
-
-        // checking if the key is in the hashmap 
-        System.out.println(mp.containsKey("Arpan"));
-
-        // adding a new entry only if the new  key doesnt exist already 
-        mp.putIfAbsent("yashika", 30);  // will enter 
-        mp.putIfAbsent("Arpan", 21); // will not enter coz already exist
-        mp.putIfAbsent("Arohi", 22); // will not enter coz already exist
-
-
-        // get all the keys in the hashmap
-        System.out.println(mp.values());
-
-        // get all the enteries in the hashmap
-        System.out.println(mp.entrySet());
-        System.out.println();
-
-        // traversing all enterues 
-        for(String key : mp.keySet()){
-            System.out.printf("age of %s is %d\n", key, mp.get(key));
-
-        }
-        System.out.println();
-        for(var e : mp.entrySet()){
-            System.out.printf("age of %s is %d\n", e.getKey(), e.getValue());
-        }
-        
-        
-
-    }
     public static void main(String[] args) {
-        hashmap1();
+        int arr [] = {1,3,3,2,1,4,1};
+        Map<Integer, Integer> freq = new HashMap<>();
+        for(int el : arr){
+            if (!freq.containsKey(el)) {
+                freq.put(el, 1);
+                
+            }
+            else{
+                freq.put(el, freq.get(el)+1);
+            }
 
-        
+        }
+        System.out.println("frequency Map");
+        System.out.println(freq.entrySet());
     }
 }
