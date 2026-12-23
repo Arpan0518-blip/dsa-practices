@@ -65,6 +65,9 @@
 
 
 
+
+
+
 // question - find the most frequent element in the given array 
 
 import java.util.HashMap;
@@ -76,23 +79,20 @@ public class hashmap {
         Map<Integer, Integer> freq = new HashMap<>();
         for(int el : arr){
             if (!freq.containsKey(el)) {
-                freq.put(el, 1);
-                
+                freq.put(el, 1);     
             }
             else{
                 freq.put(el, freq.get(el)+1);
             }
-
         }
         System.out.println("the frequency Map is :"+freq.entrySet());
         // System.out.println(freq.entrySet());
-        int mxfreq=0 ,ansKey = -1;
+        int mxfreq=0;
+        int ansKey = -1;
         for(var e : freq.entrySet()){
             if (e.getValue() >mxfreq) {
                 mxfreq = e.getValue();
-                ansKey =e.getKey();
-
-                
+                ansKey =e.getKey();  
             }
         }
         System.out.println("the maximum frequency of given arrray is: "+ansKey);
