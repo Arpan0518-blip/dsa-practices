@@ -75,7 +75,7 @@ import java.util.Map;
 
 public class hashmap {
     public static void main(String[] args) {
-        int arr [] = {1,3,3,3,3,2,1,4,1};
+        int arr [] = {1,3,3,3,3,2,2,2,2,2,2,2,2,1,4,1};
         Map<Integer, Integer> freq = new HashMap<>();
         for(int el : arr){
             if (!freq.containsKey(el)) {
