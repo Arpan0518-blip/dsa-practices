@@ -95,6 +95,6 @@ public class hashmap {
                 
             }
         }
-        System.out.println("the required max frequency element is: "+ansKey);
+        System.out.println("the max frequency element is: "+ansKey);
     }
 }
