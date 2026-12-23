@@ -84,8 +84,8 @@ public class hashmap {
             }
 
         }
-        System.out.println("frequency Map");
-        System.out.println(freq.entrySet());
+        System.out.println("the frequency Map is :"+freq.entrySet());
+        // System.out.println(freq.entrySet());
         int mxfreq=0 ,ansKey = -1;
         for(var e : freq.entrySet()){
             if (e.getValue() >mxfreq) {
