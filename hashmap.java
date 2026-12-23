@@ -72,7 +72,7 @@ import java.util.Map;
 
 public class hashmap {
     public static void main(String[] args) {
-        int arr [] = {1,3,3,2,1,4,1};
+        int arr [] = {1,3,3,3,3,2,1,4,1};
         Map<Integer, Integer> freq = new HashMap<>();
         for(int el : arr){
             if (!freq.containsKey(el)) {
@@ -86,5 +86,15 @@ public class hashmap {
         }
         System.out.println("frequency Map");
         System.out.println(freq.entrySet());
+        int mxfreq=0 ,ansKey = -1;
+        for(var e : freq.entrySet()){
+            if (e.getValue() >mxfreq) {
+                mxfreq = e.getValue();
+                ansKey =e.getKey();
+
+                
+            }
+        }
+        System.out.println("the required max frequency element is: "+ansKey);
     }
 }
