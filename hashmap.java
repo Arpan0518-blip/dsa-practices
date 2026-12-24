@@ -70,8 +70,8 @@
 
 // question - find the most frequent element in the given array 
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+
 
 public class hashmap {
     public static void main(String[] args) {
