@@ -70,31 +70,82 @@
 
 // question - find the most frequent element in the given array 
 
-import java.util.*;
+// import java.util.*;
 
+
+// public class hashmap {
+//     public static void main(String[] args) {
+//         int arr [] = {1,3,3,3,3,2,2,2,2,1,4,1};
+//         Map<Integer, Integer> freq = new HashMap<>();
+//         for(int el : arr){
+//             if (!freq.containsKey(el)) {
+//                 freq.put(el, 1);     
+//             }
+//             else{
+//                 freq.put(el, freq.get(el)+1);
+//             }
+//         }
+//         System.out.println("the frequency Map is :"+freq.entrySet());
+//         // System.out.println(freq.entrySet());
+//         int mxfreq=0;
+//         int ansKey = -1;
+//         for(var e : freq.entrySet()){
+//             if (e.getValue() >mxfreq) {
+//                 mxfreq = e.getValue();
+//                 ansKey =e.getKey();  
+//             }
+//         }
+//         System.out.println("the maximum frequency of given arrray is: "+ansKey);
+//     }
+// }
+
+
+
+
+// --------------------------------------------------------------------------------------------------------------------
+// question - check weather the given string is anagram or not ?
+
+
+import java.util.HashMap;
 
 public class hashmap {
+
+    static HashMap<Character, Integer> makefreqMap(String str) {
+
+        HashMap<Character, Integer> mp = new HashMap<>();
+
+        for (int i = 0; i < str.length(); i++) {
+
+            Character ch = str.charAt(i);
+
+            if (!mp.containsKey(ch)) {
+                mp.put(ch, 1);
+            } else {
+                int currFreq = mp.get(ch);
+                mp.put(ch, currFreq + 1);
+            }
+        }
+
+        return mp;
+    }
+
+    public boolean isAnagram(String s, String t) {
+
+        if (s.length() != t.length()) return false;
+
+        HashMap<Character, Integer> mp1 = makefreqMap(s);
+        HashMap<Character, Integer> mp2 = makefreqMap(t);
+
+        return mp1.equals(mp2);
+    }
+
     public static void main(String[] args) {
-        int arr [] = {1,3,3,3,3,2,2,2,2,1,4,1};
-        Map<Integer, Integer> freq = new HashMap<>();
-        for(int el : arr){
-            if (!freq.containsKey(el)) {
-                freq.put(el, 1);     
-            }
-            else{
-                freq.put(el, freq.get(el)+1);
-            }
-        }
-        System.out.println("the frequency Map is :"+freq.entrySet());
-        // System.out.println(freq.entrySet());
-        int mxfreq=0;
-        int ansKey = -1;
-        for(var e : freq.entrySet()){
-            if (e.getValue() >mxfreq) {
-                mxfreq = e.getValue();
-                ansKey =e.getKey();  
-            }
-        }
-        System.out.println("the maximum frequency of given arrray is: "+ansKey);
+
+        hashmap obj = new hashmap();
+
+        String s = "listen";
+        String t = "silent";
+
+        System.out.println(obj.isAnagram(s, t));
     }
 }
