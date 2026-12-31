@@ -145,7 +145,8 @@ public class hashmap {
 
         String s = "list";
         String t = "silent";
-
+        
+        System.out.print("the object is anagram ? : ");
         System.out.println(obj.isAnagram(s, t));
     }
 }
