@@ -143,7 +143,7 @@ public class hashmap {
 
         hashmap obj = new hashmap();
 
-        String s = "seat";
+        String s = "listen";
         String t = "silent";
 
         System.out.println(obj.isAnagram(s, t));
