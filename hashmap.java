@@ -144,7 +144,7 @@ public class hashmap {
         hashmap obj = new hashmap();
 
         String s = "listen";
-        String t = "silent";
+        String t = "silentLYY";
 
         System.out.println(obj.isAnagram(s, t));
     }
