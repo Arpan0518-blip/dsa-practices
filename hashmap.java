@@ -160,25 +160,35 @@
 
 // ques - check weather the givern string is Isomorphic or not ?
 
-import java.util.HashMap;
+// im
 
-public class hashmap {
 
-    public boolean Isomorphic(String s, String t){
-        HashMap<Character , Character> mp = new HashMap<>();
-        for(int i = 0; i <s.length(); i++){
-            Character sCh = s.charAt(i);
-            Character tCh = t.charAt(i);
-            if (mp.containsKey(sCh)) {
-                if (mp.get(sCh) != tCh ) return false; 
-                
-            }else if (mp.containsValue(tCh)){
-                return false;
-            }else{
-                mp.put(sCh, tCh);
+
+// -----------------------------------------------------------------------------
+//  quest - two sum 
+
+
+import java.util.HashSet;
+
+class Solution {
+    public int longestConsecutive(int[] nums) {
+
+        HashSet<Integer> st = new HashSet<>();
+        for (int num : nums) {
+            st.add(num);
+        }
+        int maxStreak = 0;
+        for (int num : st) {
+            if (!st.contains(num - 1)) {
+                int curr_num = num;
+                int currStreak = 1;
+                while (st.contains(curr_num + 1)) {
+                    currStreak++;
+                    curr_num++;
+                }
+                maxStreak = Math.max(maxStreak, currStreak);
             }
         }
-        return  true;
+        return maxStreak;
     }
 }
-
