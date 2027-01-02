@@ -65,7 +65,7 @@
 
 
 
-
+//--------------------------------------------------------------------------------------------------------------------------
 
 
 // question - find the most frequent element in the given array 
@@ -106,46 +106,79 @@
 // question - check weather the given string is anagram or not ?
 
 
+// import java.util.HashMap;
+
+// public class hashmap {
+
+//     static HashMap<Character, Integer> makefreqMap(String str) {
+
+//         HashMap<Character, Integer> mp = new HashMap<>();
+
+//         for (int i = 0; i < str.length(); i++) {
+
+//             Character ch = str.charAt(i);
+
+//             if (!mp.containsKey(ch)) {
+//                 mp.put(ch, 1);
+//             } else {
+//                 int currFreq = mp.get(ch);
+//                 mp.put(ch, currFreq + 1);
+//             }
+//         }
+
+//         return mp;
+//     }
+
+//     public boolean isAnagram(String s, String t) {
+
+//         if (s.length() != t.length()) return false;
+
+//         HashMap<Character, Integer> mp1 = makefreqMap(s);
+//         HashMap<Character, Integer> mp2 = makefreqMap(t);
+
+//         return mp1.equals(mp2);
+//     }
+
+//     public static void main(String[] args) {
+
+//         hashmap obj = new hashmap();
+
+//         String s = "list";
+//         String t = "silent";
+
+//         System.out.println(obj.isAnagram(s, t)); 
+//     }
+// }
+
+
+
+
+
+
+
+// --------------------------------------------------------------------------------------------------------------------------
+
+// ques - check weather the givern string is Isomorphic or not ?
+
 import java.util.HashMap;
 
 public class hashmap {
 
-    static HashMap<Character, Integer> makefreqMap(String str) {
-
-        HashMap<Character, Integer> mp = new HashMap<>();
-
-        for (int i = 0; i < str.length(); i++) {
-
-            Character ch = str.charAt(i);
-
-            if (!mp.containsKey(ch)) {
-                mp.put(ch, 1);
-            } else {
-                int currFreq = mp.get(ch);
-                mp.put(ch, currFreq + 1);
+    public boolean Isomorphic(String s, String t){
+        HashMap<Character , Character> mp = new HashMap<>();
+        for(int i = 0; i <s.length(); i++){
+            Character sCh = s.charAt(i);
+            Character tCh = t.charAt(i);
+            if (mp.containsKey(sCh)) {
+                if (mp.get(sCh) != tCh ) return false; 
+                
+            }else if (mp.containsValue(tCh)){
+                return false;
+            }else{
+                mp.put(sCh, tCh);
             }
         }
-
-        return mp;
-    }
-
-    public boolean isAnagram(String s, String t) {
-
-        if (s.length() != t.length()) return false;
-
-        HashMap<Character, Integer> mp1 = makefreqMap(s);
-        HashMap<Character, Integer> mp2 = makefreqMap(t);
-
-        return mp1.equals(mp2);
-    }
-
-    public static void main(String[] args) {
-
-        hashmap obj = new hashmap();
-
-        String s = "list";
-        String t = "silent";
-
-        System.out.println(obj.isAnagram(s, t)); 
+        return  true;
     }
 }
+
